@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                      https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+  version="6.1">
+
+  <display-name>StudentWeb</display-name>
+
+  <!-- Welcome file: MUST NOT start with a slash -->
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <!-- Map the JSP to a clean URL /students -->
+  <servlet>
+    <servlet-name>students</servlet-name>
+    <jsp-file>/students.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>students</servlet-name>
+    <url-pattern>/students</url-pattern>
+  </servlet-mapping>
+
+  <!-- 404 Error Page: Points to your actual file named error404.jsp -->
+  <error-page>
+    <error-code>404</error-code>
+    <location>/error404.jsp</location>
+  </error-page>
+
+</web-app>
